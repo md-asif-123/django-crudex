@@ -23,10 +23,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-a9qpzwezwu)9ffz1$*@1ue4it)+!n9&v3=ek4bdkzz*zz6&^!#'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# SECRET_KEY = os.environ.get(
+#     'django-insecure-a9qpzwezwu)9ffz1$*@1ue4it)+!n9&v3=ek4bdkzz*zz6&^!#',
+#     'django-insecure-local-development-key'
+# )
 
-ALLOWED_HOSTS = []
+# SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG = True
+
+DEBUG = False
+
+# ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = [
+    '.vercel.app',
+    '127.0.0.1',
+    '.now.sh',
+]
 
 
 # Application definition
@@ -77,10 +90,21 @@ WSGI_APPLICATION = 'crudex.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'railway',
+        'USER': 'postgres',
+        'PASSWORD': 'TXjJizqwzRDsdVZwXpuNWncXpAzDgeos',
+        'HOST': 'maglev.proxy.rlwy.net',
+        'PORT': '29794',
     }
 }
 
@@ -131,3 +155,5 @@ LOGIN_URL = '/accounts/login/'  # Redirect to login page if user is not authenti
 
 LOGIN_REDIRECT_URL = '/tweet/'  # Redirect to home page after successful login
 LOGOUT_REDIRECT_URL = '/tweet/'  # Redirect to login page after logout
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles_build','static')
