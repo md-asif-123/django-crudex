@@ -6,7 +6,8 @@ from django.contrib.auth.models import User
 class TweetForm(forms.ModelForm):
     class Meta:
         model = Tweet
-        fields = ['text', 'photo']
+        # fields = ['text', 'photo']
+        fields = ['text']
 
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True)

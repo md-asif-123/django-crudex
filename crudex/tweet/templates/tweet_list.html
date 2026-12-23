@@ -6,13 +6,9 @@
     <div class="container row">
         {% for tweet in tweets %}
             <div class="card" style="width: 18rem;">
-                <!-- {% if tweet.photo %}
-                    <img src="{{ tweet.photo.url }}"
+                <img src="https://photos5.appleinsider.com/gallery/50177-98486-tweet-xl.jpg"
                         alt="Tweet Photo"
                         class="card-img-top">
-                {% else %}
-                    <p>No photo available</p>
-                {% endif %} -->
                 <!-- <img src="{{ tweet.photo.url }}" class="card-img-top" alt="..."> -->
                 <div class="card-body">
                     <h5 class="card-title">{{tweet.user.username}}</h5>
