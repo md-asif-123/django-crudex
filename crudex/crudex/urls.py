@@ -25,7 +25,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('tweet/', include('tweet.urls')),
     path('chai/', include('chai.urls')),
-    path('', views.homePage),
+    # path('', views.homePage),
+    path('', include('tweet.urls')),
     path('enquiry/', views.enquiryForm,name="enquiry"),
     path('accounts/', include('django.contrib.auth.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
